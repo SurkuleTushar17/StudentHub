@@ -74,7 +74,7 @@ The project is deployed using GitHub Pages.
 
 Add screenshots of your website here.
 
-![StudentHub Homepage](StudentHub/screen.png)
+![StudentHub Homepage]([StudentHub/screen.png](https://github.com/SurkuleTushar17/StudentHub/blob/main/screen.png))
 
 
 ## 🎯 Learning Objectives
