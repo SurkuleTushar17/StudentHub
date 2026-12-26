@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudentHub — A clean, modern productivity and progress tracking web application for college students.">
+  <title>StudentHub — Student Productivity &amp; Progress Tracker</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    
+    <header class="mobile-header">
+      <button type="button" id="mobileMenuBtn" class="icon-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="brand-mobile">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">StudentHub</span>
+      </div>
+      <button type="button" id="mobileThemeToggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false">
+        <span aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <div class="brand-text">
+            <span class="brand-name">StudentHub</span>
+            <span class="brand-tagline">Academic Tracker</span>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Sections">
+        <ul class="nav-list" role="list">
+          <li>
+            <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">▣</span>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="tasks">
+              <span class="nav-icon" aria-hidden="true">☑</span>
+              <span class="nav-label">Tasks</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="habits">
+              <span class="nav-icon" aria-hidden="true">✓</span>
+              <span class="nav-label">Habits</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="study">
+              <span class="nav-icon" aria-hidden="true">⏱</span>
+              <span class="nav-label">Study Tracker</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="goals">
+              <span class="nav-icon" aria-hidden="true">◎</span>
+              <span class="nav-label">Goals</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="reports">
+              <span class="nav-icon" aria-hidden="true">▤</span>
+              <span class="nav-label">Reports</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggle" class="sidebar-action-btn" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+        <button type="button" id="openDataModalBtn" class="sidebar-action-btn">
+          <span class="nav-icon" aria-hidden="true">⇅</span>
+          <span>Data &amp; Backup</span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="main-content" tabindex="-1">
+      
+      <header class="topbar">
+        <div class="topbar-heading">
+          <h1 id="pageTitle" class="page-title">Dashboard</h1>
+          <p id="currentDate" class="page-subtitle">Loading date...</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="dashLoadDemoBtn" class="btn btn-secondary btn-sm">Load Sample Data</button>
+          <span id="storageStatusBadge" class="status-badge">LocalStorage Ready</span>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view-section" aria-labelledby="dashboardHeading">
+        <div class="welcome-card card">
+          <div>
+            <h2 id="dashboardHeading">Welcome back, Student</h2>
+            <p id="welcomeSubtitle" class="muted-text">
+              Here is an overview of your academic tasks, daily habits, and study progress.
+            </p>
+          </div>
+          <div class="daily-progress-summary">
+            <span class="progress-label">Daily Progress</span>
+            <strong id="dashDailyProgressValue" class="progress-value">0%</strong>
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Daily progress">
+              <div id="dashDailyProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="Key productivity metrics">
+          <article class="stat-card card">
+            <span class="stat-label">Total Tasks</span>
+            <strong id="dashTotalTasks" class="stat-value">0</strong>
+            <span class="stat-meta">All scheduled items</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Completed Tasks</span>
+            <strong id="dashCompletedTasks" class="stat-value">0</strong>
+            <span class="stat-meta">Finished tasks</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Active Habits</span>
+            <strong id="dashActiveHabits" class="stat-value">0</strong>
+            <span class="stat-meta" id="dashHabitsCompletedToday">0 completed today</span>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Today&#39;s Study Time</span>
+            <strong id="dashTodayStudy" class="stat-value">0m</strong>
+            <span class="stat-meta">Focused study logged</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card" aria-labelledby="upcomingTasksHeading">
+            <div class="card-header">
+              <h3 id="upcomingTasksHeading">Upcoming Tasks</h3>
+              <button type="button" class="text-btn" data-nav-target="tasks">View all</button>
+            </div>
+            <ul id="dashUpcomingTasksList" class="simple-list" aria-live="polite"></ul>
+            <p id="dashUpcomingEmpty" class="empty-state-inline">
+              No upcoming pending tasks. Add a task to get started.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="weeklyOverviewHeading">
+            <div class="card-header">
+              <h3 id="weeklyOverviewHeading">Weekly Productivity Overview</h3>
+              <button type="button" class="text-btn" data-nav-target="reports">Full reports</button>
+            </div>
+            <div class="chart-container">
+              <canvas id="dashWeeklyChart" aria-label="Weekly productivity overview chart"></canvas>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-tasks" class="view-section" aria-labelledby="tasksHeading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="tasksHeading">Task Manager</h2>
+            <p class="muted-text">Organize assignments, deadlines, and daily academic priorities.</p>
+          </div>
+          <button type="button" id="toggleTaskFormBtn" class="btn btn-primary">+ Add Task</button>
+        </div>
+
+        <form id="taskForm" class="card form-card" novalidate hidden>
+          <h3 id="taskFormTitle">Add New Task</h3>
+          <input type="hidden" id="taskIdInput">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="taskTitleInput">Task Title <span aria-hidden="true">*</span></label>
+              <input type="text" id="taskTitleInput" name="title" placeholder="e.g., Complete Calculus Problem Set 4" required maxlength="120">
+            </div>
+            <div class="form-group">
+              <label for="taskPriorityInput">Priority</label>
+              <select id="taskPriorityInput" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="taskDueDateInput">Due Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="taskDueDateInput" name="dueDate" required>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="taskDescInput">Notes (optional)</label>
+              <textarea id="taskDescInput" name="description" rows="2" placeholder="Add reading chapters, submission link, or details..."></textarea>
+            </div>
+          </div>
+          <p id="taskFormError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" id="cancelTaskFormBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="saveTaskBtn" class="btn btn-primary">Save Task</button>
+          </div>
+        </form>
+
+        <div class="toolbar card">
+          <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
+            <button type="button" class="filter-tab is-active" data-task-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-task-filter="pending" role="tab" aria-selected="false">Pending</button>
+            <button type="button" class="filter-tab" data-task-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+          <div class="search-box">
+            <label for="taskSearchInput" class="sr-only">Search tasks</label>
+            <input type="search" id="taskSearchInput" placeholder="Search tasks...">
+          </div>
+        </div>
+
+        <div id="tasksList" class="item-list" aria-live="polite"></div>
+        <div id="tasksEmptyState" class="empty-state card" hidden>
+          <h3>No tasks found</h3>
+          <p class="muted-text">Create a new task or adjust your filter/search criteria.</p>
+        </div>
+      </section>
+
+      <section id="view-habits" class="view-section" aria-labelledby="habitsHeading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="habitsHeading">Habit Tracker</h2>
+            <p class="muted-text">Build daily consistency and track your active study streaks.</p>
+          </div>
+          <button type="button" id="toggleHabitFormBtn" class="btn btn-primary">+ New Habit</button>
+        </div>
+
+        <form id="habitForm" class="card form-card" novalidate hidden>
+          <h3 id="habitFormTitle">Create Custom Habit</h3>
+          <input type="hidden" id="habitIdInput">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="habitNameInput">Habit Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="habitNameInput" name="name" placeholder="e.g., Review lecture notes for 20 mins" required maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="habitCategoryInput">Category</label>
+              <select id="habitCategoryInput" name="category">
+                <option value="Study">Study</option>
+                <option value="Health">Health</option>
+                <option value="Mindset">Mindset</option>
+                <option value="Routine">Routine</option>
+              </select>
+            </div>
+          </div>
+          <p id="habitFormError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" id="cancelHabitFormBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="saveHabitBtn" class="btn btn-primary">Save Habit</button>
+          </div>
+        </form>
+
+        <div class="stats-grid stats-grid-compact">
+          <article class="stat-card card">
+            <span class="stat-label">Active Habits</span>
+            <strong id="habitTotalCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Completed Today</span>
+            <strong id="habitTodayCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Weekly Completion</span>
+            <strong id="habitWeeklyRate" class="stat-value">0%</strong>
+          </article>
+        </div>
+
+        <div id="habitsList" class="item-list" aria-live="polite"></div>
+        <div id="habitsEmptyState" class="empty-state card" hidden>
+          <h3>No habits tracked yet</h3>
+          <p class="muted-text">Add a daily habit to start building streaks.</p>
+        </div>
+      </section>
+
+      <section id="view-study" class="view-section" aria-labelledby="studyHeading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="studyHeading">Study Tracker</h2>
+            <p class="muted-text">Log focused study sessions and monitor time invested per subject.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid stats-grid-compact">
+          <article class="stat-card card">
+            <span class="stat-label">Total Study Time</span>
+            <strong id="studyTotalTime" class="stat-value">0h 0m</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Total Sessions</span>
+            <strong id="studyTotalSessions" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Top Subject</span>
+            <strong id="studyTopSubject" class="stat-value">—</strong>
+          </article>
+        </div>
+
+        <form id="studyForm" class="card form-card" novalidate>
+          <h3>Log Study Session</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studySubjectInput">Subject <span aria-hidden="true">*</span></label>
+              <select id="studySubjectInput" name="subject" required>
+                <option value>Select a subject...</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Physics">Physics</option>
+                <option value="Literature">Literature</option>
+                <option value="History">History</option>
+                <option value="Biology">Biology</option>
+                <option value="Economics">Economics</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studyDurationInput">Duration (minutes) <span aria-hidden="true">*</span></label>
+              <input type="number" id="studyDurationInput" name="duration" min="1" max="720" placeholder="e.g., 45" required>
+            </div>
+            <div class="form-group">
+              <label for="studyDateInput">Session Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="studyDateInput" name="date" required>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="studyDescInput">Session Notes</label>
+              <input type="text" id="studyDescInput" name="description" placeholder="e.g., Practiced dynamic programming problems" maxlength="160">
+            </div>
+          </div>
+          <p id="studyFormError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Log Session</button>
+          </div>
+        </form>
+
+        <div class="dashboard-grid">
+          <section class="card" aria-labelledby="subjectBreakdownHeading">
+            <h3 id="subjectBreakdownHeading">Time by Subject</h3>
+            <div id="studySubjectStats" class="subject-stats-list"></div>
+            <p id="studySubjectEmpty" class="empty-state-inline">No subject statistics yet.</p>
+          </section>
+
+          <section class="card" aria-labelledby="studyHistoryHeading">
+            <h3 id="studyHistoryHeading">Study History</h3>
+            <div id="studyHistoryList" class="item-list" aria-live="polite"></div>
+            <p id="studyEmptyState" class="empty-state-inline">No study sessions logged yet.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-goals" class="view-section" aria-labelledby="goalsHeading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="goalsHeading">Goals Manager</h2>
+            <p class="muted-text">Set personal and academic milestones and update your progress.</p>
+          </div>
+          <button type="button" id="toggleGoalFormBtn" class="btn btn-primary">+ New Goal</button>
+        </div>
+
+        <form id="goalForm" class="card form-card" novalidate hidden>
+          <h3 id="goalFormTitle">Create Goal</h3>
+          <input type="hidden" id="goalIdInput">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="goalTitleInput">Goal Title <span aria-hidden="true">*</span></label>
+              <input type="text" id="goalTitleInput" name="title" placeholder="e.g., Achieve 3.8 GPA this semester" required maxlength="120">
+            </div>
+            <div class="form-group">
+              <label for="goalCategoryInput">Category</label>
+              <select id="goalCategoryInput" name="category">
+                <option value="Academic">Academic</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="goalTargetDateInput">Target Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="goalTargetDateInput" name="targetDate" required>
+            </div>
+            <div class="form-group">
+              <label for="goalProgressInput">Initial Progress (%)</label>
+              <input type="number" id="goalProgressInput" name="progress" min="0" max="100" value="0">
+            </div>
+          </div>
+          <p id="goalFormError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" id="cancelGoalFormBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Goal</button>
+          </div>
+        </form>
+
+        <div class="toolbar card">
+          <div class="filter-tabs" role="tablist" aria-label="Filter goals">
+            <button type="button" class="filter-tab is-active" data-goal-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-goal-filter="active" role="tab" aria-selected="false">Active</button>
+            <button type="button" class="filter-tab" data-goal-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+        </div>
+
+        <div id="goalsList" class="item-list" aria-live="polite"></div>
+        <div id="goalsEmptyState" class="empty-state card" hidden>
+          <h3>No goals yet</h3>
+          <p class="muted-text">Create an academic or personal goal to track your milestones.</p>
+        </div>
+      </section>
+
+      <section id="view-reports" class="view-section" aria-labelledby="reportsHeading" hidden>
+        <div class="section-header">
+          <div>
+            <h2 id="reportsHeading">Reports &amp; Analytics</h2>
+            <p class="muted-text">Visual breakdown of your tasks, habits, and study hours.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card card">
+            <span class="stat-label">Task Completion Rate</span>
+            <strong id="reportTaskRate" class="stat-value">0%</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Monthly Habit Consistency</span>
+            <strong id="reportHabitRate" class="stat-value">0%</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Total Study Hours</span>
+            <strong id="reportStudyHours" class="stat-value">0h</strong>
+          </article>
+          <article class="stat-card card">
+            <span class="stat-label">Goals Completed</span>
+            <strong id="reportGoalsCompleted" class="stat-value">0</strong>
+          </article>
+        </div>
+
+        <div class="reports-grid">
+          <article class="card chart-card">
+            <h3>Weekly Productivity</h3>
+            <div class="chart-container">
+              <canvas id="weeklyProductivityChart" aria-label="Weekly productivity chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <h3>Monthly Habit Completion</h3>
+            <div class="chart-container">
+              <canvas id="monthlyHabitChart" aria-label="Monthly habit completion chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <h3>Study Hours by Subject</h3>
+            <div class="chart-container">
+              <canvas id="studyBySubjectChart" aria-label="Study hours by subject chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <h3>Task Completion Statistics</h3>
+            <div class="chart-container">
+              <canvas id="taskStatsChart" aria-label="Task completion statistics chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+    <div class="modal card">
+      <h3 id="confirmModalTitle">Confirm Action</h3>
+      <p id="confirmModalMessage" class="muted-text">Are you sure you want to proceed?</p>
+      <div class="form-actions">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dataModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle" hidden>
+    <div class="modal card">
+      <div class="card-header">
+        <h3 id="dataModalTitle">Data &amp; Backup</h3>
+        <button type="button" id="closeDataModalBtn" class="icon-btn" aria-label="Close data modal">×</button>
+      </div>
+      <p class="muted-text">Export your StudentHub records as a JSON file or restore from a previous backup.</p>
+      <div class="data-actions-stack">
+        <button type="button" id="loadSampleDataBtn" class="btn btn-secondary">Load Sample Data</button>
+        <button type="button" id="exportDataBtn" class="btn btn-primary">Export Data (JSON)</button>
+        <div class="form-group">
+          <label for="importDataInput">Import JSON Backup</label>
+          <input type="file" id="importDataInput" accept="application/json,.json">
+        </div>
+        <button type="button" id="clearAllDataBtn" class="btn btn-danger">Reset All Local Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+  <script src="js/habits.js" defer></script>
+  <script src="js/study.js" defer></script>
+  <script src="js/goals.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/reports.js" defer></script>
+</body></html>
