@@ -23,8 +23,6 @@ The project focuses on building a simple, user-friendly web experience while app
 
 ## 🛠️ Technologies Used
 
-Update this section according to the technologies actually used.
-
 - HTML5
 - CSS3
 - JavaScript
@@ -35,14 +33,21 @@ Update this section according to the technologies actually used.
 StudentHub/
 │
 ├── index.html
-├── style.css
-├── script.js
-├── assets/
+├── css/
+      ├── style.css
+      ├── responsive.css
+├── js/
+      ├── app.js
+      ├── dashboard.js
+      ├── data.js
+      ├── goals.js
+      ├── habits.js
+      ├── reports.js
+      ├── study.js
+      ├── tasks.js
 │
 └── README.md
 ```
-
-*Modify this structure to match your actual repository.*
 
 ## 🚀 Getting Started
 
@@ -72,9 +77,7 @@ The project is deployed using GitHub Pages.
 
 ## 📸 Screenshots
 
-Add screenshots of your website here.
-
-![StudentHub Homepage]([StudentHub/screen.png](https://github.com/SurkuleTushar17/StudentHub/blob/main/screen.png))
+![StudentHub Homepage]([https://github.com/SurkuleTushar17/StudentHub/blob/main/screen.png])
 
 
 ## 🎯 Learning Objectives
