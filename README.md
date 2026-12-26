@@ -75,11 +75,6 @@ The project is deployed using GitHub Pages.
 
 **Live Demo:** https://surkuletushar17.github.io/StudentHub/
 
-## 📸 Screenshots
-
-![StudentHub Homepage]([https://github.com/SurkuleTushar17/StudentHub/blob/main/screen.png])
-
-
 ## 🎯 Learning Objectives
 
 - Apply frontend development concepts.
